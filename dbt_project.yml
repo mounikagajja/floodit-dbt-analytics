@@ -1,0 +1,23 @@
+name: floodit_analytics
+version: "1.0.0"
+config-version: 2
+profile: floodit_analytics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  session_timeout_minutes: 30
+
+models:
+  floodit_analytics:
+    staging:
+      +materialized: table
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
