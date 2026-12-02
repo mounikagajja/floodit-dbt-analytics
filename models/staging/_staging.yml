@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_firebase__events
+    description: One row per deduplicated event, with nested parameters flattened into columns.
+    columns:
+      - name: event_id
+        description: Hash of user, timestamp, event name and parameters.
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: Anonymous app instance ID (user_pseudo_id).
+        data_tests:
+          - not_null
+      - name: event_date
+        data_tests:
+          - not_null
+      - name: event_at
+        data_tests:
+          - not_null
+      - name: event_name
+        data_tests:
+          - not_null
+      - name: platform
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ANDROID", "IOS"]
+      - name: level_name
+        description: Level played, present on level events only.
+      - name: score
+        description: Score reported on score events.
+      - name: engagement_time_msec
+        description: Foreground time reported on engagement events.

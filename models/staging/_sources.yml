@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: firebase
+    description: Public Firebase Analytics export for the Flood-It mobile puzzle game.
+    database: firebase-public-project
+    schema: analytics_153293282
+    tables:
+      - name: events
+        identifier: "events_*"
+        description: Raw daily event tables. One row per event, with parameters stored in a nested array.
+        
