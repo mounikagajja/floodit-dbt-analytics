@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fct_sessions
+    description: One row per user session, built with a 30 minute inactivity rule.
+    columns:
+      - name: session_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: session_duration_sec
+        description: Seconds between first and last event in the session.
+      - name: is_first_session
+        description: True for the user's first session in the dataset.
+
+  - name: dim_users
+    description: One row per user with first-seen cohort, platform, country and lifetime activity.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cohort_week
+        description: Week (starting Sunday) the user was first seen.
+        data_tests:
+          - not_null
+
+  - name: mart_daily_engagement
+    description: Daily active users, sessions, session length and level completion rate.
+    columns:
+      - name: activity_date
+        data_tests:
+          - unique
+          - not_null
+      - name: daily_active_users
+        data_tests:
+          - not_null
+
+  - name: mart_retention_cohorts
+    description: Weekly cohort retention. Share of each first-seen cohort active N weeks later.
+    columns:
+      - name: cohort_week
+        data_tests:
+          - not_null
+      - name: retention_rate
+        description: active_users divided by cohort_users.
